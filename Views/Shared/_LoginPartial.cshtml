@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using StarEvents.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage Profile">
+                <i class="bi bi-person-circle me-1" style="color: var(--cyan-accent);"></i>
+                <span style="color: var(--text-white); font-weight: 600;">Hello, @User.Identity?.Name!</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link border-0 bg-transparent" style="color: var(--text-gray); transition: 0.3s;">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item me-2">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login" style="color: var(--text-white);">
+                Login
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="btn btn-primary btn-sm text-white" asp-area="Identity" asp-page="/Account/Register" style="padding: 8px 20px;">
+                <i class="bi bi-stars"></i> Sign Up
+            </a>
+        </li>
+    }
+</ul>

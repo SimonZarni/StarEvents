@@ -1,0 +1,181 @@
+﻿@model StarEvents.ViewModels.AdminReportViewModel
+
+@{
+    ViewData["Title"] = "Command Center";
+}
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-5 fw-bold gradient-text text-uppercase" style="letter-spacing: 2px;">System Overview</h1>
+            <p class="text-muted">Live monitoring of sales, user demographics, and event status.</p>
+        </div>
+        <div>
+            <button class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="bi bi-arrow-clockwise"></i> Refresh Data
+            </button>
+        </div>
+    </div>
+
+    <h6 class="text-uppercase text-secondary fw-bold mb-3" style="letter-spacing: 1.5px; font-size: 0.8rem;">
+        <i class="bi bi-graph-up-arrow me-2" style="color: var(--cyan-accent);"></i>Performance Metrics
+    </h6>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 position-relative overflow-hidden"
+                 style="background: var(--bg-charcoal); border-left: 4px solid var(--cyan-accent) !important; box-shadow: 0 0 20px rgba(0, 230, 255, 0.1);">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-2">Total Revenue</h6>
+                        <h2 class="mb-0 fw-bold text-white">@Model.TotalSystemRevenue.ToString("C")</h2>
+                    </div>
+                    <div class="icon-box rounded-circle d-flex align-items-center justify-content-center"
+                         style="width: 60px; height: 60px; background: rgba(0, 230, 255, 0.1); color: var(--cyan-accent); font-size: 1.5rem;">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                </div>
+                <i class="bi bi-currency-dollar position-absolute" style="bottom: -20px; right: -20px; font-size: 8rem; opacity: 0.05; color: white; transform: rotate(-15deg);"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 position-relative overflow-hidden"
+                 style="background: var(--bg-charcoal); border-left: 4px solid var(--electric-purple) !important; box-shadow: 0 0 20px rgba(106, 0, 255, 0.1);">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-2">Tickets Sold</h6>
+                        <h2 class="mb-0 fw-bold text-white">@Model.TotalTicketsSold</h2>
+                    </div>
+                    <div class="icon-box rounded-circle d-flex align-items-center justify-content-center"
+                         style="width: 60px; height: 60px; background: rgba(106, 0, 255, 0.1); color: var(--electric-purple); font-size: 1.5rem;">
+                        <i class="bi bi-ticket-perforated-fill"></i>
+                    </div>
+                </div>
+                <i class="bi bi-ticket-perforated-fill position-absolute" style="bottom: -20px; right: -20px; font-size: 8rem; opacity: 0.05; color: white; transform: rotate(-15deg);"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 position-relative overflow-hidden"
+                 style="background: var(--bg-charcoal); border-left: 4px solid var(--neon-pink) !important; box-shadow: 0 0 20px rgba(255, 0, 128, 0.1);">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-2">Total Bookings</h6>
+                        <h2 class="mb-0 fw-bold text-white">@Model.TotalBookings</h2>
+                    </div>
+                    <div class="icon-box rounded-circle d-flex align-items-center justify-content-center"
+                         style="width: 60px; height: 60px; background: rgba(255, 0, 128, 0.1); color: var(--neon-pink); font-size: 1.5rem;">
+                        <i class="bi bi-bag-check-fill"></i>
+                    </div>
+                </div>
+                <i class="bi bi-bag-check-fill position-absolute" style="bottom: -20px; right: -20px; font-size: 8rem; opacity: 0.05; color: white; transform: rotate(-15deg);"></i>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="text-uppercase text-secondary fw-bold mb-3" style="letter-spacing: 1.5px; font-size: 0.8rem;">
+        <i class="bi bi-people-fill me-2" style="color: var(--neon-pink);"></i>User Base
+    </h6>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="p-3 rounded-3 d-flex align-items-center" style="background: var(--glass-bg); border: 1px solid var(--glass-border);">
+                <div class="me-3 text-center" style="width: 50px;">
+                    <i class="bi bi-people fs-3 text-white"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalUsers</h3>
+                    <small class="text-muted text-uppercase">Total Users</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded-3 d-flex align-items-center" style="background: var(--glass-bg); border: 1px solid var(--glass-border);">
+                <div class="me-3 text-center" style="width: 50px;">
+                    <i class="bi bi-person-badge fs-3" style="color: var(--cyan-accent);"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalCustomers</h3>
+                    <small class="text-muted text-uppercase">Customers</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded-3 d-flex align-items-center" style="background: var(--glass-bg); border: 1px solid var(--glass-border);">
+                <div class="me-3 text-center" style="width: 50px;">
+                    <i class="bi bi-mic-fill fs-3" style="color: var(--electric-purple);"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalOrganizers</h3>
+                    <small class="text-muted text-uppercase">Organizers</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="text-uppercase text-secondary fw-bold mb-3" style="letter-spacing: 1.5px; font-size: 0.8rem;">
+        <i class="bi bi-calendar-event me-2" style="color: var(--text-white);"></i>Global Event Log (@Model.TotalEvents)
+    </h6>
+
+    <div class="card border-0 shadow-lg" style="background: var(--bg-charcoal);">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" style="border-color: rgba(255,255,255,0.05);">
+                    <thead style="background: rgba(0,0,0,0.3);">
+                        <tr class="text-uppercase small text-secondary" style="letter-spacing: 1px;">
+                            <th class="py-3 ps-4">Event Title</th>
+                            <th class="py-3">Organizer</th>
+                            <th class="py-3">Venue</th>
+                            <th class="py-3">Date</th>
+                            <th class="py-3">Status</th>
+                            <th class="py-3 text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AllEvents)
+                        {
+                            <tr style="transition: 0.2s;">
+                                <td class="ps-4 py-3">
+                                    <span class="fw-bold text-white">@item.Title</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-secondary me-2" style="width: 25px; height: 25px; opacity: 0.5;"></div>
+                                        <span class="text-muted">@item.Organizer.FirstName @item.Organizer.LastName</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">@item.Venue.Name</td>
+                                <td style="color: var(--cyan-accent);">@item.StartDateTime.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    @if (item.StartDateTime > DateTime.Now)
+                                    {
+                                        <span class="badge rounded-pill"
+                                              style="background: rgba(0, 230, 255, 0.1); color: var(--cyan-accent); border: 1px solid var(--cyan-accent);">
+                                            Upcoming
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill"
+                                              style="background: rgba(255, 255, 255, 0.1); color: var(--text-gray); border: 1px solid var(--text-gray);">
+                                            Passed
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-link text-decoration-none" style="color: var(--electric-purple);">
+                                        Edit
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-5"></div>
+</div>

@@ -1,0 +1,123 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-8">
+
+            <div class="p-4 p-md-5 rounded-4 position-relative overflow-hidden"
+                 style="background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: 0 0 40px rgba(106, 0, 255, 0.2); backdrop-filter: blur(10px);">
+
+                <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255, 0, 128, 0.1) 0%, rgba(0,0,0,0) 70%); z-index: -1; pointer-events: none;"></div>
+
+                <div class="text-center mb-4">
+                    <h1 class="gradient-text fw-bold mb-2">Join the Crowd</h1>
+                    <p class="text-muted">Create your account to book tickets and earn rewards.</p>
+                </div>
+
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 text-center" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                        <label asp-for="Input.Email" class="text-secondary">Email Address</label>
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.FirstName" class="form-control" placeholder="First Name" />
+                                <label asp-for="Input.FirstName" class="text-secondary">First Name</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.LastName" class="form-control" placeholder="Last Name" />
+                                <label asp-for="Input.LastName" class="text-secondary">Last Name</label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
+                        <span asp-validation-for="Input.LastName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Password Field with Toggle -->
+                    <div class="form-floating mb-3 position-relative">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="At least 6 characters" id="passwordInput" style="padding-right: 45px;" />
+                        <label asp-for="Input.Password" class="text-secondary">Password</label>
+
+                        <!-- Eye Icon -->
+                        <i class="bi bi-eye text-secondary position-absolute top-50 end-0 translate-middle-y me-3"
+                           id="togglePassword" style="cursor: pointer; font-size: 1.2rem; z-index: 10;"></i>
+
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Confirm Password Field with Toggle -->
+                    <div class="form-floating mb-4 position-relative">
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="At least 6 characters" id="confirmPasswordInput" style="padding-right: 45px;" />
+                        <label asp-for="Input.ConfirmPassword" class="text-secondary">Confirm Password</label>
+
+                        <!-- Eye Icon -->
+                        <i class="bi bi-eye text-secondary position-absolute top-50 end-0 translate-middle-y me-3"
+                           id="toggleConfirmPassword" style="cursor: pointer; font-size: 1.2rem; z-index: 10;"></i>
+
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    <button id="registerSubmit" type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                        Sign Up <i class="bi bi-arrow-right-short"></i>
+                    </button>
+
+                    <div class="text-center">
+                        <span class="text-muted">Already have an account?</span>
+                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" style="color: var(--cyan-accent); font-weight: 600;">Log in</a>
+                    </div>
+                </form>
+
+                @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                {
+                    <hr style="border-color: var(--glass-border);" />
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="text-center">
+                        <p class="text-muted small mb-2">Or sign up with</p>
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit" class="btn btn-outline-secondary btn-sm m-1" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">
+                                @provider.DisplayName
+                            </button>
+                        }
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Function to toggle password visibility
+        function setupToggle(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+
+            icon.addEventListener('click', function () {
+                // Toggle the type attribute
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+
+                // Toggle the eye icon class
+                this.classList.toggle('bi-eye');
+                this.classList.toggle('bi-eye-slash');
+            });
+        }
+
+        // Initialize toggles
+        setupToggle('passwordInput', 'togglePassword');
+        setupToggle('confirmPasswordInput', 'toggleConfirmPassword');
+    </script>
+}

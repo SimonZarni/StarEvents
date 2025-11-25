@@ -1,0 +1,212 @@
+/* === LAYOUT FIXES === */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures body is at least the height of the screen */
+}
+
+/* This targets the main container where @RenderBody() lives */
+.container.flex-grow-1 {
+    flex: 1; /* This forces the middle section to grow and push footer down */
+}
+
+/* Prevents footer from collapsing */
+footer {
+    flex-shrink: 0;
+    z-index: 10; /* Ensures footer sits above decorative backgrounds */
+    position: relative;
+}
+
+/* === GLOBAL VARIABLES === */
+:root {
+    --bg-deep: #0D0D0D;
+    --bg-charcoal: #1A1A1A;
+    --electric-purple: #6A00FF;
+    --neon-pink: #FF0080;
+    --cyan-accent: #00E6FF;
+    --text-white: #FFFFFF;
+    --text-gray: #B0B0B0;
+    --glass-bg: rgba(26, 26, 26, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow-purple: 0 0 15px rgba(106, 0, 255, 0.5);
+    --glow-pink: 0 0 15px rgba(255, 0, 128, 0.6);
+}
+
+/* === BASE RESET === */
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--cyan-accent);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+    a:hover {
+        color: var(--neon-pink);
+        text-shadow: 0 0 8px var(--neon-pink);
+    }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-white);
+}
+
+/* Gradient Text Effect for Headings */
+.gradient-text {
+    background: linear-gradient(90deg, var(--cyan-accent), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* === BUTTONS (Modern Pill Shape with Glow) === */
+.btn-primary {
+    background-color: var(--electric-purple);
+    border: 1px solid var(--electric-purple);
+    border-radius: 50px; /* Pill shape */
+    padding: 10px 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--glow-purple);
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        background-color: var(--neon-pink);
+        border-color: var(--neon-pink);
+        box-shadow: var(--glow-pink);
+        transform: translateY(-2px);
+    }
+
+.btn-outline-secondary {
+    color: var(--text-white);
+    border-color: var(--text-white);
+    border-radius: 50px;
+    padding: 10px 30px;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: var(--text-white);
+        color: var(--bg-deep);
+        box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+/* === CARDS (Glassmorphism Style) === */
+.card {
+    background: var(--bg-charcoal);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    color: var(--text-white);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border-color: var(--electric-purple);
+    }
+
+.card-header {
+    background-color: rgba(0,0,0,0.2);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card-footer {
+    background-color: rgba(0,0,0,0.2);
+    border-top: 1px solid var(--glass-border);
+}
+
+/* === FORMS === */
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-white);
+    border-radius: 8px;
+}
+
+    .form-control:focus, .form-select:focus {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: var(--cyan-accent);
+        color: var(--text-white);
+        box-shadow: 0 0 10px rgba(0, 230, 255, 0.3);
+    }
+
+/* Placeholders need to be lighter */
+/*::placeholder {
+    color: var(--text-gray) !important;
+    opacity: 0.7;
+}*/
+/* === FORM FIXES === */
+
+/* 1. Standard Placeholders */
+::placeholder {
+    color: var(--text-gray);
+    opacity: 0.7;
+}
+
+/* 2. Floating Label Fix: Hide placeholder when not focused to prevent overlap */
+.form-floating .form-control::placeholder {
+    color: transparent !important;
+}
+
+/* 3. Show placeholder only when focused (and label floats up) */
+.form-floating .form-control:focus::placeholder {
+    color: var(--text-gray) !important;
+    opacity: 0.5;
+}
+
+/* 4. Ensure the label sits correctly on top */
+.form-floating > label {
+    color: var(--text-gray);
+    padding-left: 1rem; /* Match input padding */
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--cyan-accent); /* Highlight label when active */
+    opacity: 1;
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+}
+
+/* === TABLES === */
+.table {
+    color: var(--text-white);
+    border-color: var(--glass-border);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    color: var(--text-white);
+    background-color: rgba(255,255,255,0.03);
+}
+
+.table-hover > tbody > tr:hover > * {
+    color: var(--text-white);
+    background-color: rgba(106, 0, 255, 0.1); /* Purple tint on hover */
+}
+
+/* === ALERTS === */
+.alert-success {
+    background-color: rgba(0, 230, 255, 0.1);
+    border: 1px solid var(--cyan-accent);
+    color: var(--cyan-accent);
+}
+
+.alert-danger {
+    background-color: rgba(255, 0, 128, 0.1);
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+}

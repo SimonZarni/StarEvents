@@ -1,0 +1,126 @@
+﻿@model IEnumerable<StarEvents.Models.Event>
+
+@{
+    ViewData["Title"] = "Event Management";
+}
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-5 fw-bold gradient-text text-uppercase" style="letter-spacing: 2px;">Event Grid</h1>
+            <p class="text-muted">Manage your active event listings and inventory.</p>
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-primary shadow-lg px-4 py-2">
+                <i class="bi bi-plus-lg me-2"></i> Create New Event
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg" style="background: var(--bg-charcoal);">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" style="border-color: rgba(255,255,255,0.05);">
+                    <thead style="background: rgba(0,0,0,0.3);">
+                        <tr class="text-uppercase small text-secondary" style="letter-spacing: 1px;">
+                            <th class="py-3 ps-4">Event Details</th>
+                            <th class="py-3">Schedule</th>
+                            <th class="py-3">Venue</th>
+                            <th class="py-3">Inventory</th>
+                            <th class="py-3 text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="transition: 0.2s;">
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3 rounded d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px; background: rgba(106, 0, 255, 0.1); color: var(--electric-purple);">
+                                            <i class="bi bi-music-note-beamed fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-white">@item.Title</div>
+                                            <span class="badge rounded-pill"
+                                                  style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--cyan-accent); font-weight: 400;">
+                                                @item.Category.Name
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold text-white">
+                                            <i class="bi bi-calendar-event me-2 text-secondary"></i>@item.StartDateTime.ToString("MMM dd, yyyy")
+                                        </span>
+                                        <span class="text-muted small ms-4">
+                                            @item.StartDateTime.ToString("h:mm tt") - @item.EndDateTime.ToString("h:mm tt")
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="text-white">@item.Venue.Name</div>
+                                    <div class="small text-muted text-truncate" style="max-width: 150px;">
+                                        <i class="bi bi-geo-alt me-1"></i>@item.Venue.Address
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="mb-1" style="font-family: monospace; font-size: 1.1rem; color: var(--cyan-accent);">
+                                        $@item.TicketPrice.ToString("0.00")
+                                    </div>
+
+                                    @if (item.TicketsAvailable == 0)
+                                    {
+                                        <span class="badge bg-danger text-uppercase">Sold Out</span>
+                                    }
+                                    else if (item.TicketsAvailable < 10)
+                                    {
+                                        <span class="text-warning small fw-bold">
+                                            <i class="bi bi-exclamation-triangle me-1"></i>@item.TicketsAvailable left
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">
+                                            @item.TicketsAvailable available
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-end pe-4">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="Edit">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5">
+                        <div class="text-muted mb-3"><i class="bi bi-inbox fs-1"></i></div>
+                        <h5 class="text-secondary">No events found</h5>
+                        <p class="text-muted small">Get the party started by creating a new event.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="py-5"></div>
+</div>

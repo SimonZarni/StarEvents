@@ -1,0 +1,127 @@
+﻿@model StarEvents.ViewModels.CreateBookingViewModel
+
+@{
+    ViewData["Title"] = "Secure Checkout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center g-5">
+
+        <div class="col-lg-5">
+            <div class="position-relative">
+                <div style="position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; background: var(--electric-purple); filter: blur(60px); opacity: 0.4; z-index: -1;"></div>
+
+                <div class="card border-0 overflow-hidden" style="background: var(--bg-charcoal); border: 1px solid var(--glass-border); border-top: 4px solid var(--cyan-accent) !important;">
+                    <div class="card-body p-4">
+                        <h6 class="text-uppercase text-secondary small fw-bold mb-3" style="letter-spacing: 2px;">Order Summary</h6>
+
+                        <h2 class="text-white fw-bold mb-4">@Model.Event.Title</h2>
+
+                        <div class="vstack gap-3 mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; border: 1px solid var(--glass-border);">
+                                    <i class="bi bi-calendar-event text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="d-block text-secondary text-uppercase" style="font-size: 0.7rem;">Date</small>
+                                    <span class="text-white">@Model.Event.StartDateTime.ToString("MMM dd, yyyy")</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; border: 1px solid var(--glass-border);">
+                                    <i class="bi bi-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="d-block text-secondary text-uppercase" style="font-size: 0.7rem;">Time</small>
+                                    <span class="text-white">@Model.Event.StartDateTime.ToString("h:mm tt")</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; border: 1px solid var(--glass-border);">
+                                    <i class="bi bi-geo-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <small class="d-block text-secondary text-uppercase" style="font-size: 0.7rem;">Venue</small>
+                                    <span class="text-white">@(Model.Event.Venue?.Name ?? "TBA")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr style="border-color: rgba(255,255,255,0.1);" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-secondary">Base Price</span>
+                            <span class="fs-4 fw-bold" style="color: var(--cyan-accent); text-shadow: 0 0 10px rgba(0,230,255,0.4);">
+                                ฿@Model.Event.TicketPrice.ToString("0.00") <small class="fs-6 text-muted">/ticket</small>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="p-4 p-md-5 rounded-4"
+                 style="background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px);">
+
+                <h3 class="fw-bold text-white mb-4">Checkout Details</h3>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="EventId" />
+
+                    <div class="mb-4">
+                        <label asp-for="NumberOfTickets" class="form-label text-uppercase text-secondary small fw-bold">Ticket Quantity</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-0" style="background: rgba(255,255,255,0.05); color: white;"><i class="bi bi-ticket-perforated-fill"></i></span>
+                            <input asp-for="NumberOfTickets" class="form-control border-0 form-control-lg" type="number" min="1" max="@Model.Event.TicketsAvailable" style="background: rgba(255,255,255,0.05); color: white;" />
+                        </div>
+                        <span asp-validation-for="NumberOfTickets" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="DiscountCode" class="form-label text-uppercase text-secondary small fw-bold">Promo Code</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-0" style="background: rgba(255,255,255,0.05); color: var(--neon-pink);"><i class="bi bi-tag-fill"></i></span>
+                            <input asp-for="DiscountCode" class="form-control border-0" placeholder="Enter code (e.g. SAVE10)" style="background: rgba(255,255,255,0.05); color: white;" />
+                        </div>
+                        <span asp-validation-for="DiscountCode" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-5 p-3 rounded-3" style="background: rgba(106, 0, 255, 0.1); border: 1px dashed var(--electric-purple);">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label asp-for="PointsToRedeem" class="form-label text-uppercase fw-bold mb-0" style="color: var(--electric-purple);">Redeem Points</label>
+                            <span class="badge bg-dark border border-secondary">Balance: @Model.CurrentUserPoints</span>
+                        </div>
+
+                        <div class="input-group mb-1">
+                            <span class="input-group-text border-0" style="background: rgba(0,0,0,0.2); color: var(--electric-purple);"><i class="bi bi-stars"></i></span>
+                            <input asp-for="PointsToRedeem" class="form-control border-0" type="number" min="0" style="background: rgba(0,0,0,0.2); color: white;" placeholder="0" />
+                        </div>
+                        <div class="form-text" style="color: rgba(255,255,255,0.5);">
+                            <small>100 points = ฿1.00 discount</small>
+                        </div>
+                        <span asp-validation-for="PointsToRedeem" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg text-uppercase shadow-lg" style="letter-spacing: 2px;">
+                            Confirm & Pay <i class="bi bi-credit-card-2-front-fill ms-2"></i>
+                        </button>
+                        <a asp-action="Details" asp-controller="Home" asp-route-id="@Model.EventId" class="btn btn-link text-secondary text-decoration-none">
+                            Cancel Transaction
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

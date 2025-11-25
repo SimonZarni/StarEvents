@@ -1,0 +1,193 @@
+﻿@model StarEvents.Models.Booking
+
+@{
+    Layout = null; // Standalone mobile interface
+    string status = ViewBag.Status;
+    string message = ViewBag.Message;
+    bool isValid = status == "VALID";
+
+    // Visual Logic
+    string themeColor = isValid ? "#00FF94" : "#FF0055"; // Neon Green or Neon Red
+    string iconClass = isValid ? "bi-check-circle-fill" : "bi-x-octagon-fill";
+    string bgClass = isValid ? "valid-bg" : "invalid-bg";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Access Control</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --card-bg: #111;
+            --theme-color: @themeColor;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+            /* === SCANNER SCANLINE ANIMATION === */
+            body::before {
+                content: " ";
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+                background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+                z-index: 2;
+                background-size: 100% 2px, 3px 100%;
+                pointer-events: none;
+            }
+
+        /* === STATUS CARD === */
+        .status-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 3px solid var(--theme-color);
+            box-shadow: 0 0 30px var(--theme-color);
+            margin-bottom: 30px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba( @(isValid ? "0, 255, 148" : "255, 0, 85"), 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba( @(isValid ? "0, 255, 148" : "255, 0, 85"), 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba( @(isValid ? "0, 255, 148" : "255, 0, 85"), 0);
+            }
+        }
+
+        .status-icon {
+            font-size: 5rem;
+            color: var(--theme-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .status-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: white;
+            text-shadow: 0 0 10px var(--theme-color);
+        }
+
+        /* === DATA DISPLAY === */
+        .data-row {
+            background: #1A1A1A;
+            border-left: 4px solid var(--theme-color);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .label {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: #888;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .admit-count {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+
+                <div class="status-card">
+                    <i class="bi @iconClass status-icon"></i>
+                    <div class="status-text">@status</div>
+                    <p class="text-muted mb-0 text-uppercase small fw-bold">@message</p>
+                </div>
+
+                @if (Model != null)
+                {
+                    <div class="data-row d-flex justify-content-between align-items-center mb-4" style="background: rgba(255,255,255,0.1);">
+                        <span class="label text-white">TOTAL ADMIT</span>
+                        <span class="admit-count">@Model.NumberOfTickets</span>
+                    </div>
+
+                    <div class="data-row d-flex justify-content-between align-items-center mb-4">
+                        <span class="label">Total Paid</span>
+                        <span class="value" style="color: #00E6FF;">฿@Model.TotalPrice.ToString("N2")</span>
+                    </div>
+
+                    <div class="data-row">
+                        <span class="label">Event</span>
+                        <div class="value">@Model.Event.Title</div>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="data-row h-100">
+                                <span class="label">Customer</span>
+                                <div class="value text-truncate">@Model.Customer.FirstName @Model.Customer.LastName</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="data-row h-100">
+                                <span class="label">Date</span>
+                                <div class="value">@Model.Event.StartDateTime.ToString("MMM dd")</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4 opacity-50">
+                        <small style="font-family: monospace;">
+                            TOKEN: @Model.BookingToken.ToString().Substring(0, 8).ToUpper()
+                            <br>
+                            SCAN TIME: @DateTime.Now.ToString("HH:mm:ss")
+                        </small>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center mt-5">
+                        <a href="/" class="btn btn-outline-light rounded-pill px-4">Return to Dashboard</a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+﻿@model StarEvents.Models.Booking
+
+@{
+    ViewData["Title"] = "Access Pass";
+    Layout = null;
+    var qrImage = ViewBag.QrCodeImage as string;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @Model.Event.Title</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-deep: #0D0D0D;
+            --bg-charcoal: #1A1A1A;
+            --electric-purple: #6A00FF;
+            --neon-pink: #FF0080;
+            --cyan-accent: #00E6FF;
+            --text-white: #FFFFFF;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .ticket-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ticket-card {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+        @@media (min-width: 768px) {
+            .ticket-card
+
+        {
+            flex-direction: row;
+        }
+
+        }
+
+        .ticket-main {
+            padding: 30px;
+            flex-grow: 1;
+            position: relative;
+            border-right: 2px dashed rgba(255,255,255,0.1);
+        }
+
+            .ticket-main::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 6px;
+                background: linear-gradient(to bottom, var(--electric-purple), var(--cyan-accent));
+            }
+
+        .ticket-stub {
+            background: rgba(255,255,255,0.03);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 250px;
+        }
+
+        .qr-box {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.2);
+        }
+
+        .ticket-label {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .ticket-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .event-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, white, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @@media print {
+            body
+
+        {
+            background-color: white;
+            color: black;
+        }
+
+        .ticket-card {
+            border: 2px solid black;
+            box-shadow: none;
+            background: white;
+            color: black;
+            break-inside: avoid;
+        }
+
+        .ticket-main::before {
+            display: none;
+        }
+
+        .ticket-main {
+            border-right: 2px dashed black;
+        }
+
+        .ticket-stub {
+            background: white;
+        }
+
+        .event-title, .ticket-value {
+            color: black;
+            -webkit-text-fill-color: black;
+        }
+
+        .d-print-none {
+            display: none !important;
+        }
+
+        .qr-box {
+            box-shadow: none;
+            border: 1px solid #ccc;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5 mb-4 d-print-none">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="@Url.Action("MyBookings")" class="btn btn-outline-light rounded-pill px-4">
+                <i class="bi bi-arrow-left me-2"></i> My Bookings
+            </a>
+            <div class="text-end">
+                <h4 class="mb-0 text-white">Your Access Pass</h4>
+                <small class="text-muted">Ready for scanning</small>
+            </div>
+            <button class="btn btn-primary rounded-pill px-4 shadow-lg" onclick="window.print()"
+                    style="background: var(--cyan-accent); border: none; color: black; font-weight: bold;">
+                <i class="bi bi-printer me-2"></i> Print / Save PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="ticket-container">
+        <div class="ticket-card">
+
+            <!-- Main Info Section -->
+            <div class="ticket-main">
+                <span class="badge bg-dark border border-secondary text-uppercase mb-2" style="color: var(--cyan-accent);">Group Entry Pass</span>
+                <h1 class="event-title">@Model.Event.Title</h1>
+                <p class="text-muted mb-4"><i class="bi bi-geo-alt me-1"></i> @Model.Event.Venue.Name</p>
+
+                <div class="row">
+                    <div class="col-12 mb-2">
+                        <span class="ticket-label">Ticket Holder</span>
+                        <span class="ticket-value fs-4 text-white">@Model.Customer.FirstName @Model.Customer.LastName</span>
+                    </div>
+
+                    <div class="col-6">
+                        <span class="ticket-label">Date</span>
+                        <span class="ticket-value">@Model.Event.StartDateTime.ToString("MMM dd, yyyy")</span>
+                    </div>
+                    <div class="col-6">
+                        <span class="ticket-label">Time</span>
+                        <span class="ticket-value">@Model.Event.StartDateTime.ToString("h:mm tt")</span>
+                    </div>
+
+                    <div class="col-6">
+                        <span class="ticket-label">Total Admit</span>
+                        <span class="ticket-value" style="color: var(--neon-pink); font-size: 1.5rem;">@Model.NumberOfTickets</span>
+                    </div>
+
+                    <!-- ADDED: Total Price Column -->
+                    <div class="col-6">
+                        <span class="ticket-label">Total Paid</span>
+                        <span class="ticket-value" style="color: var(--cyan-accent);">฿@Model.TotalPrice.ToString("N2")</span>
+                    </div>
+
+                    <div class="col-12">
+                        <span class="ticket-label">Booking Ref</span>
+                        <span class="ticket-value" style="font-family: monospace;">#@Model.Id</span>
+                    </div>
+                </div>
+
+                <div class="mt-2 pt-3 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
+                    <small class="text-muted" style="font-size: 0.7rem;">
+                        * Present this single code for the entire group.
+                    </small>
+                </div>
+            </div>
+
+            <!-- QR Stub Section -->
+            <div class="ticket-stub">
+                <div class="qr-box">
+                    @if (!string.IsNullOrEmpty(qrImage))
+                    {
+                        <img src="data:image/png;base64,@qrImage" alt="QR Code" class="img-fluid" style="width: 140px; height: 140px;" />
+                    }
+                    else
+                    {
+                        <span class="text-danger">Error generating code</span>
+                    }
+                </div>
+                <div class="text-center">
+                    <span class="ticket-label">Scan for Entry</span>
+                    <span style="font-family: monospace; letter-spacing: 1px; color: var(--electric-purple); font-weight: bold;">
+                        VALID
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="text-center mt-4 d-print-none">
+        <p class="text-muted small">Developer Testing:</p>
+        <a href="@Url.Action("Scan", "Verify", new { token = Model.BookingToken })" target="_blank" class="btn btn-sm btn-dark border-secondary">
+            <i class="bi bi-bug"></i> Click to Simulate Scan
+        </a>
+    </div>
+
+</body>
+</html>
